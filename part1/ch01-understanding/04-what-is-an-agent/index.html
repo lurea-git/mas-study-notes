@@ -1,0 +1,1237 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="《Designing Multi-Agent Systems》(Victor Dibia) 逐节中英对照精读 + 精炼讲解">
+      
+      
+      
+      
+        <link rel="prev" href="../03-why-multiple-agents/">
+      
+      
+        <link rel="next" href="../05-what-is-mas/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>1.4 什么是智能体 What is an Agent? - 多智能体系统设计 · 精读笔记</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#14-what-is-an-agent" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="多智能体系统设计 · 精读笔记" class="md-header__button md-logo" aria-label="多智能体系统设计 · 精读笔记" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            多智能体系统设计 · 精读笔记
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1.4 什么是智能体 What is an Agent?
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到夜间模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到夜间模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到日间模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到日间模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="多智能体系统设计 · 精读笔记" class="md-nav__button md-logo" aria-label="多智能体系统设计 · 精读笔记" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    多智能体系统设计 · 精读笔记
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一部分 · 多智能体系统基础
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第一部分 · 多智能体系统基础
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1章 · 理解多智能体系统
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第1章 · 理解多智能体系统
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 引言 Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-primer-genai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 生成式 AI 入门 A Primer on Generative AI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-why-multiple-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 为何需要多个智能体 Why Multiple Agents?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 什么是智能体 What is an Agent?
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 什么是智能体 What is an Agent?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📖 中英对照
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📖 中英对照">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#141-core-capabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.1 核心能力 / Core Capabilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#142-how-agents-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.2 智能体如何运作 / How Agents Work
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.4.2 智能体如何运作 / How Agents Work">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1421-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.2.1 模型 / Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1422-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.2.2 工具 / Tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1423-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.2.3 记忆 / Memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#143-vs-agent-vs-model-a-clear-distinction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.3 智能体 vs. 模型：一个清晰的区分 / Agent vs. Model: A Clear Distinction
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 本节精炼总结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔍 关键概念解析
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💡 升华与实践
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-what-is-mas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 什么是多智能体系统 What is a Multi-Agent System?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-why-now/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.6 为何是现在 Why Now?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-choosing-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.7 选择合适的智能体架构 Choosing the Right Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-first-mas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.8 构建你的第一个多智能体系统 Building Your First MAS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-summary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.9 本章小结 Summary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📖 中英对照
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📖 中英对照">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#141-core-capabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.1 核心能力 / Core Capabilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#142-how-agents-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.2 智能体如何运作 / How Agents Work
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1.4.2 智能体如何运作 / How Agents Work">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1421-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.2.1 模型 / Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1422-tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.2.2 工具 / Tools
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1423-memory" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.2.3 记忆 / Memory
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#143-vs-agent-vs-model-a-clear-distinction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4.3 智能体 vs. 模型：一个清晰的区分 / Agent vs. Model: A Clear Distinction
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 本节精炼总结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔍 关键概念解析
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💡 升华与实践
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="14-what-is-an-agent">1.4 什么是智能体 / What is an Agent?<a class="headerlink" href="#14-what-is-an-agent" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p class="locator">原书 pp.11–15 · Part I › 第1章 Understanding Multi-Agent Systems</p>
+</blockquote>
+<div class="admonition abstract">
+<p class="admonition-title">本节导读（This section covers）</p>
+<ul>
+<li><strong>智能体的定义</strong>：从 Russell &amp; Norvig 的经典「感知—行动循环」出发，扩展到生成式 AI 时代的智能体定义。</li>
+<li><strong>四大核心能力</strong>：推理（Reason）、行动（Act）、沟通（Communicate）、适应（Adapt）。</li>
+<li><strong>三大核心组件</strong>：模型（Model）、工具（Tools）、记忆（Memory）。</li>
+<li><strong>智能体 vs. 模型</strong>：智能体能超越文本生成，真正与世界交互。</li>
+</ul>
+</div>
+<h2 id="_1">📖 中英对照<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>EN</strong> Definitions of agents vary across the AI literature, from early concepts in robotics to more recent ideas around entities driven by AI models. A good starting point is the classic work of Russell and Norvig (Russell and Norvig 2020) that define an agent as anything that perceives its environment through sensors and acts upon that environment through actuators, operating through an agent function that maps perceptions to actions. This classical definition emphasizes perception-action loops driven by logical reasoning.</p>
+</blockquote>
+<p><strong>中</strong> 在 AI 文献中，智能体的定义五花八门——从机器人学中的早期概念，到近来围绕「由 AI 模型驱动的实体」的种种构想。一个不错的起点是 Russell 与 Norvig 的经典著作（Russell and Norvig 2020），他们将<strong>智能体（Agent）</strong>定义为：任何能通过<strong>传感器（sensors）</strong>感知其环境、并通过<strong>执行器（actuators）</strong>作用于该环境的事物，其运作依赖一个把「感知」映射到「行动」的<strong>智能体函数（agent function）</strong>。这一经典定义，强调的是由逻辑推理驱动的<strong>感知—行动循环（perception-action loop）</strong>。</p>
+<blockquote>
+<p><strong>EN</strong> To illustrate this classical approach, consider a robotic vacuum cleaner: it perceives its environment through sensors (detecting obstacles, dirt levels, battery status), applies logical rules (if obstacle detected, turn; if dirt detected, increase suction; if battery low, return to dock), and acts through actuators (motors for movement, suction mechanisms, brush rotation). The agent function follows predetermined logic: obstacle -&gt; avoid, dirt -&gt; clean, low battery -&gt; recharge. This creates a continuous perception-action loop where each sensor reading triggers specific programmed responses.</p>
+</blockquote>
+<p><strong>中</strong> 为说明这一经典思路，不妨想想一台<strong>扫地机器人</strong>：它通过传感器感知环境（探测障碍物、灰尘程度、电池状态），运用逻辑规则（若探测到障碍则转向；若探测到灰尘则加大吸力；若电量过低则返回充电座），并通过执行器行动（驱动移动的马达、吸尘机构、刷子旋转）。它的智能体函数遵循预设的逻辑：障碍 → 避让，灰尘 → 清扫，低电量 → 充电。由此形成一个连续的感知—行动循环，其中每一次传感器读数都会触发特定的、被编程好的响应。</p>
+<blockquote>
+<p><strong>EN</strong> We can build on this foundation but extend it for the generative AI era. While classical agents operate through predefined functions, generative AI agents maintain the same perception-action cycle but add sophisticated capabilities: complex reasoning powered by large language models, dynamic tool use, natural language communication, and adaptive behavior based on outcomes. These enhanced capabilities make them particularly suitable for the collaborative problem-solving we explore in this book.</p>
+</blockquote>
+<p><strong>中</strong> 我们可以在这一基础之上加以扩展，使其适配生成式 AI 时代。经典智能体靠<strong>预定义函数</strong>运作，而生成式 AI 智能体则保留了同样的感知—行动循环，却新增了更精妙的能力：由<strong>大语言模型（LLM）</strong>驱动的复杂<strong>推理（Reasoning）</strong>、动态的<strong>工具（Tool）</strong>使用、自然语言<strong>沟通（Communicate）</strong>，以及基于结果的<strong>适应（Adapt）</strong>性行为。正是这些增强的能力，使它们格外适合本书所探讨的协作式问题求解。</p>
+<blockquote>
+<p><strong>EN</strong> For this book, we define agents as entities that can reason, act, communicate, and adapt to solve problems. Consider our NVIDIA stock price example (Task 2 from Table 1.1): an effective agent must understand the information request, reason about obtaining current stock data, take action using appropriate tools (web search or financial APIs), and adapt if the initial approach fails. This adaptation might involve trying alternative data sources or adjusting the query strategy.</p>
+</blockquote>
+<p><strong>中</strong> 在本书中，我们将智能体定义为：<strong>能够推理、行动、沟通并适应，以求解问题的实体</strong>。再看看英伟达股价的例子（表 1.1 中的任务 2）：一个有效的智能体必须理解这一信息诉求，对「如何获取当前股价数据」进行推理，使用恰当的工具（网页搜索或金融 API）采取行动，并在初始方案失败时进行适应。这种适应可能意味着尝试其他数据源，或者调整查询策略。</p>
+<div class="admonition note">
+<p class="admonition-title">图 1.5：智能体的核心组件</p>
+<p>智能体是一种软件实体，拥有若干核心组件——一个让它得以<strong>推理</strong>的生成式 AI <strong>模型（Model）</strong>、一组让它得以<strong>行动</strong>的<strong>工具（Tools）</strong>，以及一份让它得以回忆并复用信息的<strong>记忆（Memory）</strong>。</p>
+</div>
+<h3 id="141-core-capabilities">1.4.1 核心能力 / Core Capabilities<a class="headerlink" href="#141-core-capabilities" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>EN</strong> An agent possesses four fundamental capabilities that distinguish it from basic models or traditional programs:</p>
+</blockquote>
+<p><strong>中</strong> 智能体拥有四项基本能力，正是它们将智能体与基础模型或传统程序区别开来：</p>
+<blockquote>
+<p><strong>EN</strong> <strong>Reason</strong>: Agents can synthesize new information by applying rules or logic to available context. This reasoning may be deductive, inductive, or abductive and can be driven by a Generative AI model, custom processing functions, or a combination of both. In our stock price example, reasoning involves understanding that "NVIDIA today" requires current market data, not historical information from training data.</p>
+</blockquote>
+<p><strong>中</strong> <strong>推理（Reason）</strong>：智能体能够通过对可用<strong>上下文（Context）</strong>施加规则或逻辑，来综合出新信息。这种推理可以是演绎的、归纳的或溯因的，可由生成式 AI 模型、自定义处理函数，或二者的结合来驱动。在股价的例子里，推理意味着理解「英伟达今天」需要的是当前市场数据，而非来自训练数据的历史信息。</p>
+<blockquote>
+<p><strong>EN</strong> <strong>Act</strong>: Agents can take concrete actions to affect their environment or gather information. This goes beyond generating text responses - agents can execute code, call APIs, search the web, or interact with external systems. For the stock price task, acting means actually calling a financial data API or performing a web search to retrieve current pricing information.</p>
+</blockquote>
+<p><strong>中</strong> <strong>行动（Act）</strong>：智能体能够采取具体行动，以影响其环境或收集信息。这超越了「生成文本回复」——智能体可以执行代码、调用 API、搜索网页，或与外部系统交互。对于股价任务而言，行动意味着真正去调用某个金融数据 API，或执行一次网页搜索，以检索当前的报价信息。</p>
+<blockquote>
+<p><strong>EN</strong> <strong>Communicate</strong>: Agents can effectively exchange information with users, other agents, and external systems. This includes understanding natural language inputs, formatting appropriate responses, and knowing when and how to request additional information or clarification.</p>
+</blockquote>
+<p><strong>中</strong> <strong>沟通（Communicate）</strong>：智能体能够与用户、其他智能体及外部系统有效地交换信息。这包括理解自然语言输入、组织恰当格式的回复，以及懂得在何时、以何种方式去请求补充信息或澄清。</p>
+<blockquote>
+<p><strong>EN</strong> <strong>Adapt</strong>: Agents can modify their approach based on feedback, changing conditions, or new information. If an initial API call fails due to rate limiting, an effective agent might wait and retry, switch to an alternative data source, or adjust its approach based on the error message received.</p>
+</blockquote>
+<p><strong>中</strong> <strong>适应（Adapt）</strong>：智能体能够根据反馈、变化的条件或新信息来调整自己的策略。如果初次 API 调用因<strong>限流（rate limiting）</strong>而失败，一个有效的智能体可能会等待后重试、切换到备用数据源，或依据收到的错误信息来调整方案。</p>
+<h3 id="142-how-agents-work">1.4.2 智能体如何运作 / How Agents Work<a class="headerlink" href="#142-how-agents-work" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>EN</strong> Agents operate through a fundamental action-perception loop shown in Figure 1.6. Unlike models that generate single responses, agents work through iterative cycles—taking action, perceiving results, and adapting based on outcomes until the task is resolved. Multi-agent systems build upon this principle, with multiple agents running coordinated action-perception cycles to solve complex tasks that exceed any single agent's capabilities.</p>
+</blockquote>
+<p><strong>中</strong> 智能体通过一个基本的<strong>行动—感知循环（action-perception loop）</strong>运作（见图 1.6）。与只生成单次回复的模型不同，智能体以<strong>迭代式循环</strong>工作——采取行动、感知结果、并根据结果进行适应，直到任务被解决。多智能体系统正是建立在这一原则之上：多个智能体运行着协调一致的行动—感知循环，去解决超出任何单一智能体能力范围的复杂任务。</p>
+<div class="admonition note">
+<p class="admonition-title">图 1.6：智能体的行动—感知循环</p>
+<p>智能体以迭代式循环运作：它们采取行动（例如调用一个 API），感知结果（处理返回的响应），并根据结果适应自己的策略。当成功时，智能体给出自然语言回复；当出错时，它们可能换用不同参数重试，或将局限告知用户。</p>
+</div>
+<blockquote>
+<p><strong>EN</strong> These capabilities are enabled by the three core components shown in Figure 1.5 working together:</p>
+</blockquote>
+<p><strong>中</strong> 这些能力，由图 1.5 中所示的三大核心组件协同工作来实现：</p>
+<h4 id="1421-model">1.4.2.1 模型 / Model<a class="headerlink" href="#1421-model" title="Permanent link">&para;</a></h4>
+<blockquote>
+<p><strong>EN</strong> The reasoning engine that enables decision-making and planning. This is typically a large language model (LLM) or large multimodal model (LMM) that can understand context, generate plans, and determine appropriate actions. The model serves as the "brain" of the agent, processing inputs and deciding what to do next.</p>
+</blockquote>
+<p><strong>中</strong> 模型是赋能决策与规划的<strong>推理引擎</strong>。它通常是一个<strong>大语言模型（LLM）</strong>或<strong>大型多模态模型（LMM）</strong>，能够理解上下文、生成计划并判定恰当的行动。模型充当智能体的「大脑」，负责处理输入并决定下一步该做什么。</p>
+<blockquote>
+<p><strong>EN</strong> For agents to successfully accomplish tasks, they must reason over the task state and determine the appropriate actions to take. This core decision-making capability can be driven by generative AI models, predefined logic, or explicit human input. Besides generative AI models, agents can also make use of custom logic (e.g., logic to call an API whenever a message is received based on some heuristics), or explicit human input to drive their actions and reasoning. Implementations that intelligently combine multiple drivers—using generative AI models to reason over the task state and requesting just-in-time human input to provide feedback—can significantly enhance the quality and adaptability of agent responses.</p>
+</blockquote>
+<p><strong>中</strong> 智能体要想成功完成任务，必须对<strong>任务状态（task state）</strong>进行推理，并判定该采取的恰当行动。这一核心决策能力，可由生成式 AI 模型、预定义逻辑或明确的人类输入来驱动。除了生成式 AI 模型，智能体也可以借助自定义逻辑（例如：基于某些启发式规则，每当收到一条消息就调用某个 API 的逻辑），或借助明确的人类输入，来驱动其行动与推理。那些能巧妙融合多种驱动方式的实现——用生成式 AI 模型对任务状态进行推理，同时<strong>即时（just-in-time）</strong>地请求人类输入以提供反馈——能够显著提升智能体回复的质量与适应性。</p>
+<h4 id="1422-tools">1.4.2.2 工具 / Tools<a class="headerlink" href="#1422-tools" title="Permanent link">&para;</a></h4>
+<blockquote>
+<p><strong>EN</strong> Tools, also known as skills or plugins, are specific implementations of logic designed to carry out particular tasks. They serve as the primary method for agents to act on tasks. Tools can be grouped into two categories: general-purpose tools and domain-specific tools.</p>
+</blockquote>
+<p><strong>中</strong> <strong>工具（Tools）</strong>，又称技能（skills）或插件（plugins），是为执行特定任务而设计的、具体的逻辑实现。它们是智能体对任务采取行动的主要途径。工具可分为两类：<strong>通用工具（general-purpose tools）</strong>与<strong>领域专用工具（domain-specific tools）</strong>。</p>
+<blockquote>
+<p><strong>EN</strong> General-purpose tools enable a broad range of capabilities, such as a code executor that allows agents to complete any task expressible as code, or a UI interface driver that allows agents to carry out tasks formulated as a sequence of UI interactions. In contrast, domain-specific tools are designed to address a specific task or a set of related tasks (e.g., calling a weather API with particular parameters). Providing agents with access to tools can significantly impact the range (diversity) and complexity of tasks that agents can address.</p>
+</blockquote>
+<p><strong>中</strong> 通用工具赋能广泛的能力，例如：一个<strong>代码执行器（code executor）</strong>能让智能体完成任何可用代码表达的任务，或一个 <strong>UI 界面驱动器</strong>能让智能体执行那些可表述为「一系列 UI 交互」的任务。相比之下，领域专用工具则是为处理某项特定任务或一组相关任务而设计的（例如：以特定参数调用某个天气 API）。让智能体能够使用工具，会显著影响它所能处理任务的<strong>范围（多样性）</strong>与复杂度。</p>
+<h4 id="1423-memory">1.4.2.3 记忆 / Memory<a class="headerlink" href="#1423-memory" title="Permanent link">&para;</a></h4>
+<blockquote>
+<p><strong>EN</strong> For agents to effectively perform tasks and improve over time, they need memory—the ability to recall and reuse information from past interactions. This enables agents to learn from experience and apply lessons to future tasks.</p>
+</blockquote>
+<p><strong>中</strong> 要让智能体有效执行任务并随时间不断改进，它们需要<strong>记忆（Memory）</strong>——即从过往交互中回忆并复用信息的能力。这使智能体得以从经验中学习，并将所得的教训应用于未来的任务。</p>
+<blockquote>
+<p><strong>EN</strong> <strong>Short-Term Memory</strong> acts as working memory for the current task, tracking recent actions, conversation history, and temporary information needed to complete the immediate objective. In multi-agent systems, short-term memory often includes shared context so agents can coordinate effectively.</p>
+</blockquote>
+<p><strong>中</strong> <strong>短期记忆（Short-Term Memory）</strong>充当当前任务的<strong>工作记忆（working memory）</strong>，跟踪近期的行动、对话历史，以及完成眼前目标所需的临时信息。在多智能体系统中，短期记忆通常会包含<strong>共享上下文（shared context）</strong>，以便各智能体能有效协调。</p>
+<blockquote>
+<p><strong>EN</strong> <strong>Long-Term Memory</strong> stores accumulated knowledge, successful strategies, and learned patterns that persist across different tasks and sessions. This allows agents to build expertise over time and apply past experience to new situations.</p>
+</blockquote>
+<p><strong>中</strong> <strong>长期记忆（Long-Term Memory）</strong>存储累积的知识、成功的策略，以及跨越不同任务与会话而持续存在的、习得的模式。这让智能体得以随时间积累专长，并将过往经验应用于新的情境。</p>
+<blockquote>
+<p><strong>EN</strong> Beyond these temporal distinctions, memory systems also differ in who controls them. <strong>Application-managed memory</strong> is controlled by the developer—information is stored and retrieved automatically by the application code based on predefined strategies. <strong>Agent-managed memory</strong> gives agents direct control—they explicitly decide what to store, when to retrieve information, and how to organize their knowledge base through tools. This distinction between application-controlled and agent-controlled memory proves important when building agents that need to actively curate their own knowledge. We explore these memory architectures and the tradeoffs between them in Section 4.8.</p>
+</blockquote>
+<p><strong>中</strong> 除了上述「时间维度」的区分，记忆系统还可按「由谁掌控」来区分。<strong>应用托管记忆（Application-managed memory）</strong>由开发者掌控——信息由应用代码依据预定义的策略自动存取。<strong>智能体托管记忆（Agent-managed memory）</strong>则把控制权直接交给智能体——它们通过工具明确决定存什么、何时取信息、以及如何组织自己的知识库。这一「应用掌控」与「智能体掌控」之分，在构建那些需要主动<strong>策展（curate）</strong>自身知识的智能体时尤为重要。我们将在第 4.8 节探讨这些记忆架构及它们之间的取舍。</p>
+<blockquote>
+<p><strong>EN</strong> These components work together in a continuous cycle: the model reasons about the current state and determines what action to take, selects and uses appropriate tools to execute that action, observes the results, updates its memory with new information, and adapts its approach for the next step.</p>
+</blockquote>
+<p><strong>中</strong> 这些组件在一个连续的循环中协同工作：模型对当前状态进行推理并判定该采取何种行动，选择并使用恰当的工具来执行该行动，观察结果，用新信息更新其记忆，再为下一步调整自己的策略。</p>
+<div class="admonition info">
+<p class="admonition-title">对话式编程（Conversational Programming）</p>
+<p>上述行动—感知循环引出了一个实践性的问题：我们该如何在代码中实现这种「迭代式推理与行动」？</p>
+<p>一种强有力的思路是<strong>对话式编程（conversational programming）</strong>：把智能体循环中的每一步——推理、行动、处理结果——都表示为一段对话中的<strong>消息（messages）</strong>。这与<strong>经过对话微调（chat-fine-tuned）的模型</strong>天然契合，因为这类模型本就是为处理对话历史、并生成切合上下文的回复而设计的。</p>
+<p>这一范式让智能体能够把自然语言交互与代码执行、API 调用等具体行动无缝融合，并构成了诸如 AutoGen（Wu et al. 2023）这类多智能体框架的基础——在 AutoGen 中，智能体通过<strong>消息传递（message passing）</strong>进行协调，这一模式我们将在后续章节详细探讨。</p>
+</div>
+<h3 id="143-vs-agent-vs-model-a-clear-distinction">1.4.3 智能体 vs. 模型：一个清晰的区分 / Agent vs. Model: A Clear Distinction<a class="headerlink" href="#143-vs-agent-vs-model-a-clear-distinction" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>EN</strong> While both agents and models can process natural language and generate responses, agents differ fundamentally in their ability to interact with the world beyond text generation:</p>
+</blockquote>
+<p><strong>中</strong> 尽管智能体与模型都能处理自然语言并生成回复，但智能体在一项能力上有着根本性的不同：它能在「文本生成」之外，与世界进行交互——</p>
+<blockquote>
+<p><strong>EN</strong> - Models excel at text processing, analysis, and generation based on their training data
+- Agents can take actions, use tools, maintain context across interactions, and adapt their behavior based on results</p>
+</blockquote>
+<p><strong>中</strong></p>
+<ul>
+<li><strong>模型</strong>擅长基于其训练数据进行文本处理、分析与生成。</li>
+<li><strong>智能体</strong>则能采取行动、使用工具、跨多次交互维持上下文，并根据结果调整自身行为。</li>
+</ul>
+<blockquote>
+<p><strong>EN</strong> Our NVIDIA stock price example (Task 2 from Table 1.1) perfectly illustrates this distinction: a model might generate a plausible-sounding but potentially incorrect stock price based on its training data, while an agent would recognize the need for current information, use appropriate tools to fetch real-time data, and provide an accurate, up-to-date response. This ability to move beyond text generation into action-taking and adaptation is what makes agents powerful tools for addressing complex, real-world tasks that require more than just information synthesis.</p>
+</blockquote>
+<p><strong>中</strong> 英伟达股价的例子（表 1.1 中的任务 2）完美地说明了这一区分：模型可能会基于训练数据，生成一个<strong>听起来合理但很可能是错的</strong>股价（即<strong>幻觉（Hallucination）</strong>），而智能体则会意识到「需要当前信息」，使用恰当的工具去获取实时数据，并给出一个准确、最新的回复。正是这种「超越文本生成、迈向采取行动与适应」的能力，使智能体成为攻克复杂现实任务的有力工具——这些任务所需要的，远不止于信息的综合。</p>
+<h2 id="_2">📌 本节精炼总结<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>从经典到生成式</strong>：Russell &amp; Norvig 把智能体定义为「通过传感器感知、通过执行器行动」的感知—行动循环实体（如扫地机器人按固定规则运作）。生成式 AI 智能体保留这一循环，但把驱动力换成了 LLM 的复杂推理与动态工具使用。</li>
+<li><strong>本书的智能体定义</strong>：能<strong>推理、行动、沟通、适应</strong>以求解问题的实体。这四大核心能力是区分智能体与「基础模型 / 传统程序」的分水岭。</li>
+<li><strong>三大核心组件</strong>：模型（推理的「大脑」）、工具（行动的手段，分通用与领域专用）、记忆（短期/长期、应用托管/智能体托管）。三者在「推理 → 选工具行动 → 观察 → 更新记忆 → 适应」的连续循环中协同。</li>
+<li><strong>行动—感知循环</strong>是智能体的运作本质，也是多智能体系统的构件——多个智能体各自运行协调的循环。</li>
+<li><strong>智能体 ≠ 模型</strong>：模型只能基于训练数据生成文本（可能幻觉），智能体能识别「需实时信息」、调工具取数、给出准确回复。</li>
+</ul>
+<h2 id="_3">🔍 关键概念解析<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>感知—行动循环（Perception-Action Loop）</strong>：源自经典 AI / 机器人学的核心范式——感知环境 → 经智能体函数映射 → 作用于环境。生成式 AI 智能体把「固定规则的映射」升级为「LLM 驱动的动态推理」，是理解智能体「迭代而非一次性」本质的钥匙。</li>
+<li><strong>四大能力（Reason / Act / Communicate / Adapt）</strong>：推理=对上下文施加逻辑产生新信息；行动=执行代码/调 API/搜索等真实操作；沟通=与用户、其他智能体、外部系统交换信息；适应=据反馈或错误调整策略（如限流后重试或换源）。</li>
+<li><strong>三组件（Model / Tools / Memory）</strong>：模型是「大脑」（也可由预定义逻辑或人类输入驱动）；工具分通用（代码执行器、UI 驱动器）与领域专用（特定 API）；记忆按时间分短期/长期、按掌控者分应用托管/智能体托管。</li>
+<li><strong>对话式编程（Conversational Programming）</strong>：把推理、行动、结果都表示为对话消息，契合 chat 微调模型，并构成 AutoGen 等「消息传递」式多智能体框架的基础。</li>
+</ul>
+<h2 id="_4">💡 升华与实践<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>用「四大能力」自检你的系统是不是真智能体</strong>：很多号称「Agent」的产品其实只做了「推理 + 一次行动」，缺了<strong>适应</strong>（出错就直接报错、不会重试或换路）。当你设计系统时，刻意为「失败后怎么办」留出适应路径（重试、降级、换源、求助于人），往往才是智能体可靠性的分水岭——这也呼应了第 4 章的执行循环与第 11 章的优化。</li>
+<li><strong>记忆的「掌控权」是一个被低估的架构决策</strong>：先想清楚哪些信息该由<strong>应用代码</strong>按固定策略自动存取（可控、可审计），哪些该交给<strong>智能体自行策展</strong>（灵活、但需防止其污染知识库）。在多智能体场景里，短期记忆里的「共享上下文」更是协调成败的关键——这部分的取舍详见第 4.8 节。</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../03-why-multiple-agents/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 1.3 为何需要多个智能体 Why Multiple Agents?">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                1.3 为何需要多个智能体 Why Multiple Agents?
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../05-what-is-mas/" class="md-footer__link md-footer__link--next" aria-label="下一页: 1.5 什么是多智能体系统 What is a Multi-Agent System?">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                1.5 什么是多智能体系统 What is a Multi-Agent System?
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.tracking", "navigation.footer", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

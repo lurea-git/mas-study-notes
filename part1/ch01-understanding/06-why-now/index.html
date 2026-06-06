@@ -1,0 +1,1169 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="《Designing Multi-Agent Systems》(Victor Dibia) 逐节中英对照精读 + 精炼讲解">
+      
+      
+      
+      
+        <link rel="prev" href="../05-what-is-mas/">
+      
+      
+        <link rel="next" href="../07-choosing-architecture/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>1.6 为何是现在 Why Now? - 多智能体系统设计 · 精读笔记</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#16-why-now" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="多智能体系统设计 · 精读笔记" class="md-header__button md-logo" aria-label="多智能体系统设计 · 精读笔记" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            多智能体系统设计 · 精读笔记
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1.6 为何是现在 Why Now?
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到夜间模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到夜间模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到日间模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到日间模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="多智能体系统设计 · 精读笔记" class="md-nav__button md-logo" aria-label="多智能体系统设计 · 精读笔记" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    多智能体系统设计 · 精读笔记
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一部分 · 多智能体系统基础
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第一部分 · 多智能体系统基础
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1章 · 理解多智能体系统
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第1章 · 理解多智能体系统
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 引言 Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-primer-genai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 生成式 AI 入门 A Primer on Generative AI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-why-multiple-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 为何需要多个智能体 Why Multiple Agents?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-what-is-an-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 什么是智能体 What is an Agent?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-what-is-mas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 什么是多智能体系统 What is a Multi-Agent System?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.6 为何是现在 Why Now?
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.6 为何是现在 Why Now?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📖 中英对照
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📖 中英对照">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#161-ai-advances-in-generative-ai-reasoning-capabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.1 生成式 AI 推理能力的进步 / Advances in Generative AI Reasoning Capabilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#162-economic-value-through-time-arbitrage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.2 通过时间套利创造经济价值 / Economic Value Through Time Arbitrage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#163-the-promise-of-self-improving-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.3 自我改进系统的前景 / The Promise of Self-Improving Systems
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#164-opportunity-to-address-tacit-knowledge-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.4 处理隐性知识任务的机会 / Opportunity to Address Tacit Knowledge Tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#165-increasing-demand-for-reliable-automation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.5 对可靠自动化日益增长的需求 / Increasing Demand for Reliable Automation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#166-platform-economics-and-integration-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.6 平台经济学与集成价值 / Platform Economics and Integration Value
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#167-ai-ethical-ai-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.7 合乎伦理的 AI 部署 / Ethical AI Deployment
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 本节精炼总结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔍 关键概念解析
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💡 升华与实践
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-choosing-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.7 选择合适的智能体架构 Choosing the Right Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-first-mas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.8 构建你的第一个多智能体系统 Building Your First MAS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-summary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.9 本章小结 Summary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📖 中英对照
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📖 中英对照">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#161-ai-advances-in-generative-ai-reasoning-capabilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.1 生成式 AI 推理能力的进步 / Advances in Generative AI Reasoning Capabilities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#162-economic-value-through-time-arbitrage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.2 通过时间套利创造经济价值 / Economic Value Through Time Arbitrage
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#163-the-promise-of-self-improving-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.3 自我改进系统的前景 / The Promise of Self-Improving Systems
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#164-opportunity-to-address-tacit-knowledge-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.4 处理隐性知识任务的机会 / Opportunity to Address Tacit Knowledge Tasks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#165-increasing-demand-for-reliable-automation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.5 对可靠自动化日益增长的需求 / Increasing Demand for Reliable Automation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#166-platform-economics-and-integration-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.6 平台经济学与集成价值 / Platform Economics and Integration Value
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#167-ai-ethical-ai-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6.7 合乎伦理的 AI 部署 / Ethical AI Deployment
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 本节精炼总结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔍 关键概念解析
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💡 升华与实践
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="16-why-now">1.6 为何是现在 / Why Now?<a class="headerlink" href="#16-why-now" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p class="locator">原书 pp.18–20 · Part I › 第1章 Understanding Multi-Agent Systems</p>
+</blockquote>
+<h2 id="_1">📖 中英对照<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>EN</strong> Multiple factors highlight the importance of multi-agent Generative AI applications today, including advances in AI reasoning capabilities, economic opportunities through time arbitrage, self-improving systems, opportunities to tackle complex tasks, the increasing demand for reliable automation, platform economics, and the growing need for ethical AI deployment. These elements emphasize the significance of multi-agent systems in addressing contemporary challenges.</p>
+</blockquote>
+<p><strong>中</strong> 有多重因素凸显了多智能体生成式 AI 应用在当下的重要性，包括：AI 推理能力的进步、通过时间套利（Time Arbitrage）带来的经济机遇、自我改进系统、攻克复杂任务的机会、对可靠自动化日益增长的需求、平台经济学，以及对合乎伦理的 AI 部署不断上升的需要。这些要素共同强调了多智能体系统在应对当代挑战中的意义。</p>
+<h3 id="161-ai-advances-in-generative-ai-reasoning-capabilities">1.6.1 生成式 AI 推理能力的进步 / Advances in Generative AI Reasoning Capabilities<a class="headerlink" href="#161-ai-advances-in-generative-ai-reasoning-capabilities" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>EN</strong> The general premise of multi-agent systems is not new. This topic has been extensively researched both from the perspective of understanding how humans collaborate to solve tasks (collective intelligence, crowdsourcing) as well as how artificial agents collaborate with themselves and humans (robot planning, robot navigation, human-robot collaboration, swarm intelligence, etc.). However, the development of artificial agents has been limited due to the lack of a reasoning engine (or artificial brain) that can adapt to context, synthesize plans that address tasks, and drive actions required as part of such plans. Recent advances in the demonstrated reasoning capabilities of Generative AI models, such as GPT-3.5 and GPT-4, change that status quo and now provide a critical component that enables new experiments and progress in creating truly autonomous multi-agent systems.</p>
+</blockquote>
+<p><strong>中</strong> 多智能体系统的基本设想并不新鲜。这一课题已被广泛研究过，既包括从「理解人类如何协作完成任务」的视角（集体智能、众包），也包括从「人造智能体如何与彼此及与人类协作」的视角（机器人规划、机器人导航、人机协作、群体智能等等）。然而，人造智能体的发展一直受限，原因在于缺少一个<strong>推理引擎（reasoning engine）</strong>（或称「人造大脑」）——它能够适应上下文、综合出应对任务的计划，并驱动这些计划所需的行动。近来生成式 AI 模型（如 GPT-3.5 与 GPT-4）所展现的<strong>推理（Reasoning）</strong>能力进步，改变了这一现状，如今提供了一个关键组件，使得创造真正自主的多智能体系统的新实验与新进展成为可能。</p>
+<h3 id="162-economic-value-through-time-arbitrage">1.6.2 通过时间套利创造经济价值 / Economic Value Through Time Arbitrage<a class="headerlink" href="#162-economic-value-through-time-arbitrage" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>EN</strong> Multi-agent systems offer compelling economic advantages through time arbitrage. While an agent might take longer to complete a task than a human in absolute terms, the economics favor delegation when considering the value of human attention. For example, a task that costs you $30-100 of time (1 hour at your hourly value) might cost $1-2 for an agent to complete over 2-3 hours. As GenAI inference costs continue to drop while human time becomes more valuable, this equation only improves.</p>
+</blockquote>
+<p><strong>中</strong> 多智能体系统通过<strong>时间套利（Time Arbitrage）</strong>提供了引人注目的经济优势。虽然就绝对时间而言，智能体完成一项任务可能比人类更慢，但一旦把人类注意力的价值纳入考量，把任务<strong>委派</strong>出去在经济上就更划算。举例来说，一项耗费你 30–100 美元时间成本的任务（按你的时薪算约 1 小时），交给智能体可能只需 1–2 美元、花 2–3 小时完成。随着生成式 AI（Generative AI）的推理成本持续下降、而人类时间愈发宝贵，这道等式只会越来越有利。</p>
+<h3 id="163-the-promise-of-self-improving-systems">1.6.3 自我改进系统的前景 / The Promise of Self-Improving Systems<a class="headerlink" href="#163-the-promise-of-self-improving-systems" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>EN</strong> Unlike traditional software that requires engineering effort to improve, multi-agent systems can automatically benefit from advances in underlying AI models. This creates a unique opportunity to build systems that compound in value over time with minimal additional investment.</p>
+</blockquote>
+<p><strong>中</strong> 与需要投入工程努力才能改进的传统软件不同，多智能体系统能够<strong>自动</strong>从底层 AI 模型的进步中获益。这创造了一个独特的机会：构建那种能在时间推移中以极少的额外投入便实现价值复利增长的系统。</p>
+<div class="admonition info">
+<p class="admonition-title">笔记（Note）</p>
+<p>在我的职业生涯中，我曾多次见到这样的情形：当能力被委派给 AI 智能体时，系统的表现会随着底层模型的提升而提升。一个很好的例子是我做的 LIDA（Dibia (2023)）——一个基于工作流的多智能体系统，用于从数据中自动生成可视化图表。这个系统的初版用的是 OpenAI 的 davinci 模型系列，在最初的评测套件上有 20% 的错误率。仅仅换成几个月后才上线的 GPT-3.5 turbo，就让错误率全面地从 20% 降到了 3%。直到现在，每当有新的先进模型问世，我仍然能看到这类系统级的改进。</p>
+</div>
+<h3 id="164-opportunity-to-address-tacit-knowledge-tasks">1.6.4 处理隐性知识任务的机会 / Opportunity to Address Tacit Knowledge Tasks<a class="headerlink" href="#164-opportunity-to-address-tacit-knowledge-tasks" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>EN</strong> Many repetitive problems today have been difficult to automate or support with reliable software tools. Existing research suggests that some of the automation challenges arise because these tasks require tacit knowledge — a form of knowledge that is challenging to articulate or codify but more readily transferred through experience or practice. However, groups of agents enabled by LLMs that encode vast amounts of knowledge and can collaborate with humans and other agents provide a new opportunity to address these complex tasks. This approach can help automate tasks that were previously considered infeasible to automate, thus reducing human effort and potentially errors.</p>
+</blockquote>
+<p><strong>中</strong> 如今许多重复性问题一直难以自动化、也难以用可靠的软件工具来支撑。已有研究指出，部分自动化难题之所以出现，是因为这些任务需要<strong>隐性知识（Tacit Knowledge）</strong>——一种难以言传或编码、却更容易通过经验或练习来传递的知识。然而，由大语言模型（LLM）赋能的智能体群体——它们编码了海量知识，并能与人类及其他智能体协作——为应对这些复杂任务提供了新的机会。这种思路有助于把以往被视为「不可能自动化」的任务自动化，从而减少人类的付出、也可能减少错误。</p>
+<h3 id="165-increasing-demand-for-reliable-automation">1.6.5 对可靠自动化日益增长的需求 / Increasing Demand for Reliable Automation<a class="headerlink" href="#165-increasing-demand-for-reliable-automation" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>EN</strong> Businesses and individuals seek AI solutions that can autonomously execute sophisticated tasks while maintaining high levels of reliability and safety. Humans should still remain in the oversight loop, ensuring that the automated solutions reliably and safely deliver cost and effort savings. Multi-agent systems can provide the reliability and adaptability needed for complex, real-world automation challenges.</p>
+</blockquote>
+<p><strong>中</strong> 企业与个人都在寻求这样的 AI 解决方案：既能自主执行复杂任务，又能保持高水平的<strong>可靠性（Reliability）</strong>与安全性。人类仍应留在<strong>监督回路（oversight loop）</strong>之中，确保自动化方案可靠、安全地兑现成本与精力上的节省。多智能体系统能够提供应对复杂、真实世界<strong>自动化（Automation）</strong>挑战所需的可靠性与适应力。</p>
+<h3 id="166-platform-economics-and-integration-value">1.6.6 平台经济学与集成价值 / Platform Economics and Integration Value<a class="headerlink" href="#166-platform-economics-and-integration-value" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>EN</strong> Multi-agent systems enable "everything app" economics - creating value through integration rather than specialized point solutions. This allows for capturing user preferences, learning across domains, and reducing switching costs. The same system can handle diverse tasks without requiring specialized configuration or domain knowledge from users. Platform economics benefits include creating value through integration, saving time by being the platform and avoiding switching costs, and the ability to capture user preferences, learn, and become even more valuable over time.</p>
+</blockquote>
+<p><strong>中</strong> 多智能体系统让「<strong>万能应用（everything app）</strong>」式的经济学成为可能——通过<strong>集成</strong>而非各自为政的专用点状方案来创造价值。这使得系统能够捕捉用户偏好、跨领域学习并降低切换成本。同一个系统可以处理形形色色的任务，而无需用户提供专门的配置或领域知识。平台经济学的好处包括：通过集成创造价值、凭借「成为平台」而节省时间并避免切换成本，以及捕捉用户偏好、不断学习、随时间推移变得愈发有价值的能力。</p>
+<h3 id="167-ai-ethical-ai-deployment">1.6.7 合乎伦理的 AI 部署 / Ethical AI Deployment<a class="headerlink" href="#167-ai-ethical-ai-deployment" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>EN</strong> As AI deployment expands and generative AI models are applied across various problem domains, the need for responsible, secure, and human-centric multi-agent frameworks becomes increasingly critical. Ensuring ethical considerations are met in AI development and deployment helps to build trust in these systems and reduces potential negative consequences.</p>
+</blockquote>
+<p><strong>中</strong> 随着 AI 部署不断扩张、生成式 AI 模型被应用到各种问题领域，对<strong>负责任、安全、以人为中心</strong>的多智能体框架的需求变得愈发关键。在 AI 的开发与部署中确保满足伦理考量，有助于建立对这些系统的信任，并减少潜在的负面后果。</p>
+<div class="admonition tip">
+<p class="admonition-title">分布式智能体：跨越多个组织边界而存在的智能体（Distributed Agents）</p>
+<p>取决于一名工程师的背景，「多智能体系统」这个术语可能唤起不同的心智模型。对某些人而言，关注点在于那些在<strong>单一应用/线程/进程内</strong>、权限结构相似的软件实体之间的协作；对另一些人而言，关注点则是一个<strong>分布式的「智能体互联网」</strong>——其中智能体彼此基本互不知晓（因而需要某种发现协议），权限（安全与访问）差异显著，通信还必须在规模化场景下同时支持同步与异步两种模式。</p>
+<p>本书将主要聚焦于第一种情形。第二种情形虽然重要，但常常出现的情况是：过早地聚焦于分布式智能体属于<strong>过度工程化</strong>——徒增复杂度——而当需求真正出现时，有一些标准方法能帮助我们过渡到分布式架构。在 AutoGen 的 0.4 版重写/重新设计中，我们专门提供了一个<strong>运行时（runtime）</strong>概念，它既可以是单进程的、也可以是分布式的，从而让开发者能创建那种「无需改动智能体逻辑本身」就能在两种模式下运行的智能体。我们发现，绝大多数使用场景用单进程/单线程的应用就能很好地满足。</p>
+</div>
+<h2 id="_2">📌 本节精炼总结<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>七大「天时」</strong>：推理能力进步、时间套利、自我改进、隐性知识任务、可靠自动化需求、平台经济学、合乎伦理的部署——共同解释了「为何是现在」该做多智能体系统。</li>
+<li><strong>核心解锁器是「推理引擎」</strong>：多智能体的设想由来已久，真正的瓶颈是缺一个能适应上下文、综合计划、驱动行动的「人造大脑」；GPT-3.5/4 级别的推理能力补齐了这块关键拼图。</li>
+<li><strong>经济账两条主线</strong>：时间套利（智能体慢但便宜，且推理成本还在降、人时还在涨）+ 平台经济学（靠集成而非点状方案创造价值、降低切换成本）。</li>
+<li><strong>自我改进是独特红利</strong>：传统软件靠工程投入才变好，多智能体系统会随底层模型升级自动变强（LIDA 案例：换模型即让错误率从 20% 降到 3%）。</li>
+<li><strong>可靠性与伦理是落地前提</strong>：人类须留在监督回路中，框架须负责任、安全、以人为中心，才能建立信任、减少负面后果。</li>
+</ul>
+<h2 id="_3">🔍 关键概念解析<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>时间套利（Time Arbitrage）</strong>：把任务委派给智能体的经济学本质。关键不在于「智能体比人快」，而在于「人类注意力很贵」——一项你花 1 小时（值 30–100 美元）的任务，智能体可能只花 1–2 美元（耗时 2–3 小时）。随着推理成本下降、人时升值，委派只会越来越划算。</li>
+<li><strong>隐性知识（Tacit Knowledge）</strong>：难以言传或编码、只能靠经验/练习传递的知识，是许多重复性任务长期无法用传统软件自动化的根本原因。LLM 编码了海量知识并能协作，从而为攻克这类「曾被认为不可自动化」的任务打开了缺口。</li>
+<li><strong>自我改进系统（Self-Improving Systems）</strong>：这里的「自我改进」并非指系统自己改代码，而是指系统的能力会随<strong>底层模型</strong>的进步而自动水涨船高——价值随时间复利增长，几乎无需额外投入。</li>
+<li><strong>分布式智能体 vs. 单进程多智能体</strong>：两种心智模型——单一应用内、权限相似的协作（本书重点）；与跨组织边界、彼此不知、权限各异、需发现协议的「智能体互联网」。作者提醒：过早追求后者往往是过度工程化。</li>
+</ul>
+<h2 id="_4">💡 升华与实践<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>用「时间套利」给智能体项目算账，而非只看准确率</strong>：评估一个智能体值不值得做，先比较「人做这件事的时间价值」与「智能体的推理成本 + 你的监督成本」。许多看似「智能体还不够好」的场景，一旦把人时折算进去，经济账其实已经成立——而且这道等式会随模型降价持续向你倾斜。</li>
+<li><strong>优先选「会随模型升级自动变强」的架构</strong>：把核心能力委派给底层模型（而非硬编码大量规则），意味着你几乎不用动代码就能搭上下一代模型的顺风车（参见 LIDA 换模型即降错误率的例子）。同时，别一上来就追求分布式智能体——先用单进程/单线程把价值跑通，等真有跨组织、异步、权限隔离的需求时再迁移，这与第 1 章后续「避免过度工程化」的取舍一脉相承。</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../05-what-is-mas/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 1.5 什么是多智能体系统 What is a Multi-Agent System?">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                1.5 什么是多智能体系统 What is a Multi-Agent System?
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../07-choosing-architecture/" class="md-footer__link md-footer__link--next" aria-label="下一页: 1.7 选择合适的智能体架构 Choosing the Right Architecture">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                1.7 选择合适的智能体架构 Choosing the Right Architecture
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.tracking", "navigation.footer", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

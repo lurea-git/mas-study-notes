@@ -1,0 +1,1169 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="《Designing Multi-Agent Systems》(Victor Dibia) 逐节中英对照精读 + 精炼讲解">
+      
+      
+      
+      
+        <link rel="prev" href="../02-primer-genai/">
+      
+      
+        <link rel="next" href="../04-what-is-an-agent/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>1.3 为何需要多个智能体 Why Multiple Agents? - 多智能体系统设计 · 精读笔记</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#13-why-multiple-agents" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="多智能体系统设计 · 精读笔记" class="md-header__button md-logo" aria-label="多智能体系统设计 · 精读笔记" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            多智能体系统设计 · 精读笔记
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1.3 为何需要多个智能体 Why Multiple Agents?
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到夜间模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到夜间模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到日间模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到日间模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="多智能体系统设计 · 精读笔记" class="md-nav__button md-logo" aria-label="多智能体系统设计 · 精读笔记" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    多智能体系统设计 · 精读笔记
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一部分 · 多智能体系统基础
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第一部分 · 多智能体系统基础
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1章 · 理解多智能体系统
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第1章 · 理解多智能体系统
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 引言 Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-primer-genai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 生成式 AI 入门 A Primer on Generative AI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 为何需要多个智能体 Why Multiple Agents?
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 为何需要多个智能体 Why Multiple Agents?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📖 中英对照
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📖 中英对照">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#planning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        规划 / Planning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diverse-expertise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        多元专长 / Diverse Expertise
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#extensive-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        海量上下文 / Extensive Context
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adaptive-solutions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自适应方案 / Adaptive Solutions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 本节精炼总结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔍 关键概念解析
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💡 升华与实践
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-what-is-an-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 什么是智能体 What is an Agent?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-what-is-mas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 什么是多智能体系统 What is a Multi-Agent System?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-why-now/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.6 为何是现在 Why Now?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-choosing-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.7 选择合适的智能体架构 Choosing the Right Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-first-mas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.8 构建你的第一个多智能体系统 Building Your First MAS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-summary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.9 本章小结 Summary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📖 中英对照
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📖 中英对照">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#planning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        规划 / Planning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#diverse-expertise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        多元专长 / Diverse Expertise
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#extensive-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        海量上下文 / Extensive Context
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#adaptive-solutions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自适应方案 / Adaptive Solutions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 本节精炼总结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔍 关键概念解析
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💡 升华与实践
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="13-why-multiple-agents">1.3 为何需要多个智能体 / Why Multiple Agents?<a class="headerlink" href="#13-why-multiple-agents" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p class="locator">原书 pp.7–10 · Part I › 第1章 Understanding Multi-Agent Systems</p>
+</blockquote>
+<h2 id="_1">📖 中英对照<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>EN</strong> While a single agent can effectively handle tasks like retrieving current stock prices, even capable agents encounter fundamental limitations when facing highly complex challenges. Consider our Task 3 from Table 1.1: "Build a mobile application that helps users view stock prices, buy stock and file taxes." A single agent attempting this task would need to understand application requirements across multiple domains, design user interfaces and user experiences, write Android development code, integrate stock market APIs, implement tax filing functionality, and handle testing, debugging, and deployment.</p>
+</blockquote>
+<p><strong>中</strong> 虽然单个<strong>智能体（Agent）</strong>能够有效处理诸如「查询当前股价」之类的任务，但即便是能干的智能体，在面对高度复杂的挑战时也会遭遇根本性的局限。回想表 1.1 中的<strong>任务 3</strong>：「构建一个移动应用，帮用户查看股价、买卖股票并报税。」一个试图独自完成该任务的智能体，需要理解横跨多个领域的应用需求、设计用户界面与用户体验、编写 Android 开发代码、集成股市 API、实现报税功能，还要处理测试、调试与部署。</p>
+<div class="admonition note">
+<p class="admonition-title">图 1.3：一个复杂任务的多智能体应对路径</p>
+<p>考虑这样一个复杂任务——「构建一个应用来查看和购买股票，并处理相应的报税」。为应对此类任务，一个多智能体应用必须：推导出一份<strong>规划（Planning）</strong>（例如：收集需求、设计界面、编写 Android 代码等），可选地把规划中的各个步骤<strong>委派</strong>给具备相关专门能力的各类实体（智能体与人类），进行有效的<strong>沟通</strong>，并在解题过程中不断<strong>适应</strong>（从错误中恢复、探索新方法）。</p>
+</div>
+<blockquote>
+<p><strong>EN</strong> Even with access to powerful models and comprehensive tools, a single agent faces several challenges. The extensive context required quickly exceeds practical limits - existing studies (Liu et al. 2024) have shown that while LLMs can process increasingly longer text, they are likely to attend to instructions at the beginning and end of the text, while neglecting data in the middle. More fundamentally, this task demands diverse types of expertise that are difficult to encode effectively in a single agent's instructions.</p>
+</blockquote>
+<p><strong>中</strong> 即便能用上强大的模型和全面的<strong>工具（Tool）</strong>，单个智能体仍要面对若干挑战。任务所需的<strong>海量上下文（Extensive Context）</strong>很快就会超出实际可行的限度——已有研究（Liu 等，2024）表明，尽管<strong>大语言模型（LLM）</strong>能够处理越来越长的文本，但它们往往只关注文本开头和结尾处的指令，而忽略中间部分的数据。更根本地说，这个任务需要<strong>多元专长（Diverse Expertise）</strong>，而这种多样性很难有效地编码进单个智能体的指令之中。</p>
+<blockquote>
+<p><strong>EN</strong> Complex tasks that motivate multi-agent approaches typically exhibit four key characteristics, as shown in Figure 1.4. While the presence of any one of these characteristics can increase the complexity of a task, it is often their combination that presents the greatest opportunity for multi-agent systems.</p>
+</blockquote>
+<p><strong>中</strong> 那些促使我们采用多智能体方案的复杂任务，通常表现出四个关键特征，如图 1.4 所示。虽然其中任何一个特征的出现都会增加任务的复杂度，但往往是它们的<strong>组合</strong>，才为<strong>多智能体系统（Multi-Agent System）</strong>带来了最大的用武之地。</p>
+<div class="admonition note">
+<p class="admonition-title">图 1.4：复杂任务的四个关键特征</p>
+<p>复杂任务表现出四个使其适合采用多智能体系统的关键特征：<strong>规划（Planning）</strong>（需要多个步骤与战略性思考）、<strong>多元专长（Diverse Expertise）</strong>（需要跨不同领域的专门知识）、<strong>海量上下文（Extensive Context）</strong>（需处理大量信息）、<strong>自适应方案（Adaptive Solutions）</strong>（解法在多次尝试中逐渐浮现）。当任务同时具备多个特征时，复杂度会急剧上升，使它们成为多智能体方法的理想候选对象。</p>
+</div>
+<h3 id="planning">规划 / Planning<a class="headerlink" href="#planning" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>EN</strong> Complex tasks often require a high level plan, which involves decomposing the task into steps that must be completed successfully. Given some context, a plan prescribes a set of actions that should be executed to achieve some target success state. This is a well-known and studied property in the robotics planning literature and we will borrow concepts from this domain across this book.</p>
+</blockquote>
+<p><strong>中</strong> 复杂任务往往需要一份高层级的规划，这意味着要把任务拆解为一系列必须成功完成的步骤。在给定一定<strong>上下文（Context）</strong>的前提下，一份规划会规定出一组应当执行的动作，以达成某个目标性的成功状态。这是机器人规划文献中一项广为人知、被深入研究过的属性，本书将通篇借用这一领域的诸多概念。</p>
+<h3 id="diverse-expertise">多元专长 / Diverse Expertise<a class="headerlink" href="#diverse-expertise" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>EN</strong> Decomposing complex tasks into multiple steps often results in steps that can benefit from specific expertise. For instance, consider the app development task where the objective is to build a mobile app for viewing and purchasing stocks and filing taxes. This task may be broken down into steps such as analyzing app requirements, designing the user interface, implementing required functionalities, integrating necessary APIs for stock data and tax filing, and testing and deploying the app. In turn, these tasks map into specific roles that can be addressed by dedicated agents (e.g. a UX agent, Android App agent etc), each possessing specialized knowledge and skills.</p>
+</blockquote>
+<p><strong>中</strong> 把复杂任务拆解为多个步骤后，常常会得到一些可以从特定专长中受益的步骤。举例来说，考虑那个应用开发任务，目标是构建一个用于查看、购买股票并报税的移动应用。这个任务可以被拆分为若干步骤，比如：分析应用需求、设计用户界面、实现所需功能、集成股价数据与报税所必需的 API，以及测试和部署应用。进而，这些任务又会映射为一个个具体的角色，可由专职智能体来承担（例如一个 UX 智能体、一个 Android 应用智能体等等），每个智能体都拥有专门的知识与技能。</p>
+<blockquote>
+<p><strong>EN</strong> The separation of expertise allows for a separation-of-concerns approach that single-agent systems may struggle to achieve following a generic instruction set. From the application development perspective, creating agents with specific directives provides a useful abstraction for cleanly mapping responsibilities to specific entities, enabling domain-driven design of applications.</p>
+</blockquote>
+<p><strong>中</strong> 这种专长上的分离，使得一种「关注点分离（separation of concerns）」的方法成为可能，而单智能体系统在遵循一套通用指令时往往难以做到这一点。从应用开发的视角看，创建带有特定职责指令的智能体，提供了一种有用的抽象，能够把各项职责干净利落地映射到具体的实体上，从而支持应用的<strong>领域驱动设计（domain-driven design）</strong>。</p>
+<h3 id="extensive-context">海量上下文 / Extensive Context<a class="headerlink" href="#extensive-context" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>EN</strong> Complex tasks often require extensive context that need to be processed to solve the task. For example, in our app development task, the agents may conduct web search queries as well as ask for human feedback to assemble requirements, across multiple turns to assemble the right initial context. Such lengthy instructions or context present a significant challenge for single-agent systems. Existing studies (Liu et al. 2024) have shown that while LLMs can process increasingly longer text, they are likely to attend to instructions at the beginning and end of the text, while neglecting data in the middle. This perspective is also informed by theories from cognitive science, such as cognitive load theory (Sweller 1988), which suggests that the human brain has a limited working memory capacity. When presented with lengthy or underspecified instructions, this capacity becomes overwhelmed, leading to decreased comprehension and performance.</p>
+</blockquote>
+<p><strong>中</strong> 复杂任务往往需要处理海量上下文才能完成。例如，在我们的应用开发任务中，智能体可能需要发起网页搜索查询，同时征询人类反馈来汇集需求，跨越多轮交互来拼凑出正确的初始上下文。如此冗长的指令或上下文，对单智能体系统构成了一个重大挑战。已有研究（Liu 等，2024）表明，尽管 LLM 能够处理越来越长的文本，但它们往往只关注文本开头和结尾处的指令，而忽略中间部分的数据。这一观点也受到认知科学理论的印证，例如<strong>认知负荷理论（cognitive load theory）</strong>（Sweller，1988）——该理论指出，人脑的<strong>工作记忆（working memory）</strong>容量是有限的。当被呈现以冗长或表述不清的指令时，这一容量便会不堪重负，导致理解力与表现力双双下降。</p>
+<blockquote>
+<p><strong>EN</strong> A multi-agent perspective can help address this limitation by selective context provisioning - i.e., only sections of available context (for example, a history of actions performed so far) relevant to a task are provided to an agent focused on that task. By structuring instructions and managing context in a way that minimizes unnecessary cognitive load, we can significantly improve task performance in AI systems.</p>
+</blockquote>
+<p><strong>中</strong> 多智能体的视角可以通过<strong>选择性地提供上下文</strong>来缓解这一局限——也就是说，只把可用上下文中与某一任务相关的片段（例如「迄今为止已执行动作的历史」）提供给专注于该任务的智能体。通过以一种最小化不必要认知负荷的方式来组织指令、管理上下文，我们可以显著提升 AI 系统的任务表现。</p>
+<h3 id="adaptive-solutions">自适应方案 / Adaptive Solutions<a class="headerlink" href="#adaptive-solutions" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>EN</strong> Complex tasks are often situated in dynamic environments where the exact solution is unknown or uncertain until some actions are taken. For example, specific data sources may be unavailable at a given time requiring the exploration of other data sources or each action may have unexpected side effects etc. For example, in the app development task, the initial request to the API may fail (e.g., due to a network issue, incorrect argument format or general changes to the API), requiring the agent to adapt by retrying the request with different parameters based on the feedback (e.g., error message received from the API request or seeking explicit human assistance). In these cases, the solution emerges from adaptation - iteratively reasoning across some initial plan, actions and outcomes of agents as they solve the task.</p>
+</blockquote>
+<p><strong>中</strong> 复杂任务常常处于动态环境之中，在采取一些行动之前，确切的解法是未知或不确定的。例如，某些特定的数据源在某个时刻可能不可用，从而需要去探索其他数据源；又或者每一个动作都可能带来意料之外的副作用，等等。再比如，在应用开发任务中，对 API 的初始请求可能会失败（如因网络问题、参数格式错误或 API 的一般性变更），这就要求智能体根据反馈（如 API 请求返回的错误信息，或主动寻求人类的明确协助）以不同参数重试请求，从而做出适应。在这些情形下，解法是从<strong>适应</strong>中浮现出来的——即智能体在解题过程中，对初始规划、动作以及结果进行迭代式的<strong>推理（Reasoning）</strong>。</p>
+<blockquote>
+<p><strong>EN</strong> This property is also inspired by insights from metacognition studies, which suggest that an agent's awareness and regulation of their own cognitive processes can significantly influence the problem-solving process. Metacognitive skills, which are challenging for single-agent systems today, enable agents to reflect on, evaluate, and adjust their strategies in real-time, leading to more adaptive and potentially innovative solutions within the emergent framework of multi-agent collaboration.</p>
+</blockquote>
+<p><strong>中</strong> 这一属性还受到<strong>元认知（metacognition）</strong>研究洞见的启发——这些研究表明，一个智能体对自身认知过程的觉察与调控，能够显著影响其解决问题的过程。元认知技能（对当今的单智能体系统而言颇具挑战）使智能体能够实时地反思、评估并调整自己的策略，从而在多智能体协作这一涌现性框架内，催生出更具适应性、也更可能富有创新的解法。</p>
+<blockquote>
+<p><strong>EN</strong> Given these adaptive requirements, it becomes more challenging to write deterministic pipelines (e.g., specific prompts, tools), hence the need for agents that can self-orchestrate (with some autonomy) to address the task.</p>
+</blockquote>
+<p><strong>中</strong> 鉴于这些对适应能力的要求，编写确定性的流水线（如固定的提示词、工具）变得更加困难，因此我们需要能够<strong>自我编排（self-orchestrate）</strong>（带有一定自主性）的智能体来应对任务。</p>
+<blockquote>
+<p><strong>EN</strong> Table 1.2 shows some examples of complex tasks and how they map to each of complex task properties.</p>
+</blockquote>
+<p><strong>中</strong> 表 1.2 展示了一些复杂任务的示例，以及它们如何分别映射到各项复杂任务属性。</p>
+<div class="admonition example">
+<p class="admonition-title">表 1.2：复杂任务示例及其定义性特征（规划、多元专长、海量上下文、自适应方案）</p>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>规划（Planning）</th>
+<th>多元专长（Diverse Expertise）</th>
+<th>海量上下文（Extensive Context）</th>
+<th>自适应方案（Adaptive Solutions）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Web 应用开发</strong></td>
+<td>需求、设计、合规、API</td>
+<td>开发者、设计师、安全、数据专家</td>
+<td>遗留系统、文档、工作流、标准</td>
+<td>安全更新、反馈、变更</td>
+</tr>
+<tr>
+<td><strong>财务报告</strong></td>
+<td>数据收集、分析、报告</td>
+<td>分析师、统计学家、撰稿人、领域专家</td>
+<td>市场数据、工具、标准、趋势</td>
+<td>新数据源、反馈、市场变动</td>
+</tr>
+<tr>
+<td><strong>报税</strong></td>
+<td>数据汇集、分析、申报、合规</td>
+<td>税务顾问、分析师、法务、辖区专家</td>
+<td>记录、税法、法规、结构</td>
+<td>法律变更、查询、更正</td>
+</tr>
+<tr>
+<td><strong>演示文稿设计</strong></td>
+<td>内容审阅、设计、交互性</td>
+<td>设计师、编辑、演示专家</td>
+<td>内容、受众、目标、规范</td>
+<td>反馈、内容更新、格式变更</td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p><strong>EN</strong> Furthermore, our analysis of real world data from YCombinator reveals that 47.7% of Y Combinator startups building AI agents in 2025 are focused on the following domains: productivity (25.5%), software (18.4%), finance (15.6%), health (11.6%), and e commerce (6.8%) where planning and diverse expertise are essential. See the in-depth analysis in Chapter 14.</p>
+</blockquote>
+<p><strong>中</strong> 此外，我们对来自 YCombinator 真实世界数据的分析显示，2025 年构建 AI 智能体的 YC 初创公司中，有 <strong>47.7%</strong> 聚焦于以下领域——这些领域恰恰<strong>规划与多元专长缺一不可</strong>：生产力工具（25.5%）、软件（18.4%）、金融（15.6%）、健康（11.6%）以及电商（6.8%）。深入分析详见<strong>第 14 章</strong>。</p>
+<blockquote>
+<p><strong>EN</strong> Reflecting on these patterns provides context for understanding when and why a multi-agent approach is beneficial. When tasks are complex, dynamic, and require diverse expertise, a multi-agent approach can offer the adaptability and collaborative problem-solving capabilities necessary to manage these tasks effectively. Recent research studies have also highlighted benefits of multi-agent approaches. For instance, (Du et al. 2023) find that a society of mind approach (Minsky 1986) - a theory proposing that human intelligence arises from the interaction of multiple simple agents working together - improves reasoning and factuality when multiple agents debate outcomes over multiple rounds of conversation turns. Similarly, (Liang et al. 2023) demonstrate that using multiple agents with separate roles (e.g., agents that perform a task and agents that adjudicate the quality of the task) can improve the diversity and quality of generated outcomes.</p>
+</blockquote>
+<p><strong>中</strong> 反思这些规律，能帮助我们理解多智能体方式<strong>何时、为何</strong>是有益的。当任务复杂、动态、且需要多元专长时，多智能体方式便能提供有效驾驭这类任务所必需的<strong>适应性与协作式问题求解</strong>能力。近期的研究也凸显了多智能体方式的好处。例如，（Du 等，2023）发现，一种<strong>「心智社会（society of mind）」</strong>方法（Minsky 1986）——该理论主张人类智能源自多个简单智能体相互作用、协同工作——在多个智能体经过多轮对话<strong>辩论</strong>结果时，能提升推理质量与事实准确性。类似地，（Liang 等，2023）证明，让多个智能体各司其职（例如：一类智能体执行任务、另一类智能体评判任务质量），可以提升所生成结果的<strong>多样性与质量</strong>。</p>
+<h2 id="_2">📌 本节精炼总结<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>核心命题</strong>：单个智能体能搞定「查股价」这类任务，但面对像「构建报税应用」这种横跨多领域、需反复试错的高复杂度任务时，会遭遇根本性局限。</li>
+<li><strong>四大特征是判据</strong>：复杂任务通常具备规划、多元专长、海量上下文、自适应方案四个特征——单个特征已增加难度，多个特征的<strong>组合</strong>才最能凸显多智能体系统的价值。</li>
+<li><strong>海量上下文的痛点</strong>：LLM 处理长文本时存在「中间遗忘」（lost in the middle）现象，与认知负荷理论相呼应；多智能体通过<strong>选择性上下文供给</strong>来缓解，只给每个智能体喂它当前任务相关的片段。</li>
+<li><strong>多元专长 = 关注点分离</strong>：把任务拆成步骤后映射为专职智能体（UX 智能体、Android 智能体等），实现领域驱动设计，这是单一通用指令难以企及的。</li>
+<li><strong>自适应靠涌现而非预设</strong>：动态环境下解法事先未知，需智能体基于反馈迭代推理、自我编排，确定性流水线在此失效。</li>
+</ul>
+<h2 id="_3">🔍 关键概念解析<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>规划（Planning）</strong>：将复杂任务拆解为一系列须依次完成的步骤，并规定达成目标状态所需的动作集合；概念借自机器人规划文献。</li>
+<li><strong>多元专长（Diverse Expertise）</strong>：拆解后的不同步骤需要不同领域知识，遂映射为各具专长的专职智能体，体现「关注点分离」与领域驱动设计。</li>
+<li><strong>海量上下文（Extensive Context）与「中间遗忘」</strong>：复杂任务需处理大量信息，但 LLM 倾向只关注文本首尾、忽略中段（Liu 等，2024），与认知负荷理论一致。</li>
+<li><strong>选择性上下文供给（Selective Context Provisioning）</strong>：只把与某任务相关的上下文片段提供给负责该任务的智能体，以最小化认知负荷、提升表现。</li>
+<li><strong>自适应方案（Adaptive Solutions）</strong>：动态环境中解法事先未知，须在初始规划、动作与结果之间迭代推理、实时调整，受元认知研究启发。</li>
+<li><strong>自我编排（Self-Orchestration）</strong>：智能体带一定自主性自行组织解题流程，是应对「无法写确定性流水线」场景的关键能力。</li>
+</ul>
+<h2 id="_4">💡 升华与实践<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>用「四特征」给任务做体检</strong>：拿到一个需求时，逐一勾选它是否涉及规划、多元专长、海量上下文、自适应——勾中越多、越该考虑多智能体；只勾中一项时，单智能体加好的提示工程往往就够了。这套判据与 1.1 节的「三层复杂度阶梯」互为表里，也直接服务于后续章节的架构选型。</li>
+<li><strong>「中间遗忘」不是堆 token 能解决的</strong>：很多人遇到长上下文表现差，第一反应是换更大窗口的模型，但本节指出问题在「注意力分布」而非「窗口大小」。真正的解法是<strong>上下文工程</strong>——按任务切分、只喂相关片段，这正是多智能体「选择性上下文供给」的实践价值，也呼应了<strong>记忆（Memory）</strong>与<strong>编排（Orchestration）</strong>在后续章节的核心地位。</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../02-primer-genai/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 1.2 生成式 AI 入门 A Primer on Generative AI">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                1.2 生成式 AI 入门 A Primer on Generative AI
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../04-what-is-an-agent/" class="md-footer__link md-footer__link--next" aria-label="下一页: 1.4 什么是智能体 What is an Agent?">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                1.4 什么是智能体 What is an Agent?
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.tracking", "navigation.footer", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

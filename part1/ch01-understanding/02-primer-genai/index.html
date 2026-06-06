@@ -1,0 +1,1031 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="《Designing Multi-Agent Systems》(Victor Dibia) 逐节中英对照精读 + 精炼讲解">
+      
+      
+      
+      
+        <link rel="prev" href="../01-introduction/">
+      
+      
+        <link rel="next" href="../03-why-multiple-agents/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>1.2 生成式 AI 入门 A Primer on Generative AI - 多智能体系统设计 · 精读笔记</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#12-ai-a-primer-on-generative-ai" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="多智能体系统设计 · 精读笔记" class="md-header__button md-logo" aria-label="多智能体系统设计 · 精读笔记" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            多智能体系统设计 · 精读笔记
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1.2 生成式 AI 入门 A Primer on Generative AI
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到夜间模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到夜间模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到日间模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到日间模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="多智能体系统设计 · 精读笔记" class="md-nav__button md-logo" aria-label="多智能体系统设计 · 精读笔记" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    多智能体系统设计 · 精读笔记
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第一部分 · 多智能体系统基础
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第一部分 · 多智能体系统基础
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第1章 · 理解多智能体系统
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    第1章 · 理解多智能体系统
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 引言 Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 生成式 AI 入门 A Primer on Generative AI
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 生成式 AI 入门 A Primer on Generative AI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📖 中英对照
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📖 中英对照">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121-ai-getting-access-to-generative-ai-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2.1 获取生成式 AI 模型的访问权 / Getting Access to Generative AI Models
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 本节精炼总结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔍 关键概念解析
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💡 升华与实践
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-why-multiple-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 为何需要多个智能体 Why Multiple Agents?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-what-is-an-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 什么是智能体 What is an Agent?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-what-is-mas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 什么是多智能体系统 What is a Multi-Agent System?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-why-now/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.6 为何是现在 Why Now?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-choosing-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.7 选择合适的智能体架构 Choosing the Right Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-first-mas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.8 构建你的第一个多智能体系统 Building Your First MAS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-summary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.9 本章小结 Summary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📖 中英对照
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📖 中英对照">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#121-ai-getting-access-to-generative-ai-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2.1 获取生成式 AI 模型的访问权 / Getting Access to Generative AI Models
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 本节精炼总结
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔍 关键概念解析
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💡 升华与实践
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="12-ai-a-primer-on-generative-ai">1.2 生成式 AI 入门 / A Primer on Generative AI<a class="headerlink" href="#12-ai-a-primer-on-generative-ai" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p class="locator">原书 pp.5–6 · Part I › 第1章 Understanding Multi-Agent Systems</p>
+</blockquote>
+<h2 id="_1">📖 中英对照<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p><strong>EN</strong> Generative models are a subset of deep neural networks skilled at identifying complex patterns within datasets, enabling them to generate new, similar data points. These models are distinct from discriminative models, which focus on differentiating between data types or classifying them. Generative models can be trained on data from various modalities. For instance, models trained on written text in human languages, such as the GPT series, are known as Large Language Models (LLMs); those trained on images, like the DALL-E series, are termed Image Generation Models (IGMs); and models trained on both, such as GPT4-V, are often referred to as Large Multimodal Models (LMMs). This book will concentrate on Generative Models that generate text output, including both large language models and large multimodal models.</p>
+</blockquote>
+<p><strong>中</strong> 生成式模型是深度神经网络的一个子集，擅长识别数据集中的复杂模式，从而能够生成新的、与原数据相似的数据点。它们有别于<strong>判别式模型（discriminative models）</strong>——后者专注于区分数据类型或对其进行分类。生成式模型可以在多种模态（modality）的数据上训练。例如，用人类语言的书面文本训练出来的模型（如 GPT 系列）被称为<strong>大语言模型（LLM）</strong>；用图像训练的（如 DALL-E 系列）被称为<strong>图像生成模型（Image Generation Models, IGMs）</strong>；而两者皆用的（如 GPT4-V）则常被称作<strong>大型多模态模型（Large Multimodal Models, LMMs）</strong>。本书将聚焦于<strong>生成文本输出</strong>的生成式模型，既包括大语言模型，也包括大型多模态模型。</p>
+<blockquote>
+<p><strong>EN</strong> The fundamental concept for training generative models is relatively simple. In the case of LLMs, these models are trained to predict the next word in a sequence or to fill in blanks for masked or hidden sections of text - aka sequence prediction. By applying this training objective to a sufficiently large dataset, the models learn representations of the world as depicted through text. In turn, the models can leverage these representations in generating text that is coherent, relevant, and contextually appropriate.</p>
+</blockquote>
+<p><strong>中</strong> 训练生成式模型的基本理念其实相当简单。以 LLM 为例，这类模型被训练来<strong>预测序列中的下一个词</strong>，或者<strong>填补文本中被遮蔽（masked）或隐藏部分的空缺</strong>——也就是所谓的<strong>序列预测（sequence prediction）</strong>。把这一训练目标施加到足够大的数据集上，模型便学到了「以文本所描绘的方式」对世界的表征（representation）。反过来，模型又可以利用这些表征，去生成连贯、相关、且符合上下文（Context）的文本。</p>
+<blockquote>
+<p><strong>EN</strong> To apply these models to solve tasks, early efforts focused on framing multiple tasks as sequence prediction problems. For example, to classify text, a description of the classification problem is provided, followed by a list of labels and a prompt asking, "<problem> <labels> Which of the provided labels is the correct class?". Similarly, to summarize a given passage, given a prompt structured as "<passage> The summary of the passage above is ..", the model is induced to generate a summary of the passage. It turns out that framing tasks as sequence prediction problems allows the models to leverage knowledge gained during training to perform a wide range of tasks (e.g., language translation, sentiment analysis, question answering, dialogue generation, named entity recognition, syntax parsing, code synthesis, paraphrasing, grammar correction etc.) beyond their initial training objectives.</p>
+</blockquote>
+<p><strong>中</strong> 为了让这些模型去解决任务，早期的努力集中在<strong>把各类任务都构造成序列预测问题</strong>。例如，要做文本分类，就先给出对分类问题的描述，再附上标签列表，并以这样的提示词（Prompt）发问：「<code>&lt;问题&gt; &lt;标签&gt; 在所提供的标签中，哪一个是正确的类别？</code>」。同样，要概括一段文字，给出形如「<code>&lt;段落&gt; 上面这段话的摘要是……</code>」结构的提示词，就能诱导模型生成该段落的摘要。事实证明，把任务构造为序列预测问题，能让模型调用训练中习得的知识，去完成远超其初始训练目标的广泛任务（例如：语言翻译、情感分析、问答、对话生成、命名实体识别、句法解析、代码合成、改写、语法纠错等等）。</p>
+<blockquote>
+<p><strong>EN</strong> This background is important to understand the capabilities and limitations of these models when applied to complex tasks. For example, the reasoning capabilities observed in these models (e.g. 2 apples + 10 apples = 12 apples) are often limited to scenarios well represented in training data, with failures to inherently generalize to rare or unseen scenarios (e.g. solving linear equations in base 3).</p>
+</blockquote>
+<p><strong>中</strong> 理解这一背景，对于看清这些模型在应对复杂任务时的<strong>能力与局限</strong>很重要。举例来说，人们在这些模型身上观察到的<strong>推理（Reasoning）</strong>能力（比如「2 个苹果 + 10 个苹果 = 12 个苹果」），往往局限于训练数据中充分出现过的场景；一旦遇到罕见或未见过的情形（例如<strong>在三进制下求解线性方程</strong>），它们就难以从本质上泛化、从而失败。</p>
+<blockquote>
+<p><strong>EN</strong> The practice of creating sequences that increase the likelihood of successfully completing a task is known as prompt engineering. Techniques such as few-shot prompting (Brown et al. 2020), where examples of the task and solution are included in the sequence, chain-of-thought prompting (J. Wei et al. 2022), where examples of tasks broken down into solution steps are included, and ReAct prompting (Yao et al. 2022), which combines reasoning and acting in language models, have become leading prompt engineering approaches. Beyond prompt engineering, fine-tuning models on task-specific instruction data and explicitly collected human feedback data (Ouyang et al. 2022) have proven to enhance model alignment - efforts aimed at ensuring that generated outputs align with human intentions, preferences, and values.</p>
+</blockquote>
+<p><strong>中</strong> 通过精心构造序列来提高任务成功完成几率的做法，被称为<strong>提示词工程（prompt engineering）</strong>。一些技术已成为主流的提示词工程手段，例如：<strong>少样本提示（few-shot prompting）</strong>（Brown 等，2020），即在序列中加入「任务—解答」的示例；<strong>思维链提示（chain-of-thought prompting）</strong>（J. Wei 等，2022），即加入「把任务拆解为求解步骤」的示例；以及 <strong>ReAct 提示</strong>（Yao 等，2022），它在语言模型中把推理（Reasoning）与行动（acting）结合起来。除了提示词工程之外，用任务专属的指令数据、以及显式收集的人类反馈数据来对模型做<strong>微调（fine-tuning）</strong>（Ouyang 等，2022），也被证明能增强模型的<strong>对齐（alignment）</strong>——也就是设法确保模型生成的输出契合人类的意图、偏好与价值观。</p>
+<blockquote>
+<p><strong>EN</strong> Finally, while LLMs can be instructed to generate text sequences that solve tasks, the amount of text they can process at a time is fixed, constrained by what is known as the context window. The context window size defines the maximum number of tokens (words or word pieces) the model can handle in a single input and output sequence. This limit is dictated by the model's architecture, particularly its computational and memory constraints. Understanding the context window is crucial for developers as it affects how input data should be structured and how tasks should be framed. Strategies like truncation, sliding window techniques, summarization, chunking, and optimized prompt engineering are essential to operate effectively within these constraints, maximizing the model's potential in various applications while balancing computational resources.</p>
+</blockquote>
+<p><strong>中</strong> 最后，尽管可以指示 LLM 生成解决任务的文本序列，但它一次能处理的文本量是固定的，受所谓<strong>上下文窗口（context window）</strong>的约束。上下文窗口的大小，定义了模型在单次输入与输出序列中所能处理的 token（词或词片）的最大数量。这一上限由模型的架构决定，尤其受其计算与内存的限制。理解上下文窗口对开发者至关重要，因为它影响着输入数据该如何组织、任务该如何构造。诸如<strong>截断（truncation）、滑动窗口、摘要、分块（chunking）以及优化的提示词工程</strong>等策略，对于在这些约束内高效运作不可或缺——它们能在各类应用中最大化模型潜力，同时平衡计算资源。</p>
+<h3 id="121-ai-getting-access-to-generative-ai-models">1.2.1 获取生成式 AI 模型的访问权 / Getting Access to Generative AI Models<a class="headerlink" href="#121-ai-getting-access-to-generative-ai-models" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p><strong>EN</strong> State-of-the-art models like GPT-4 or Claude are primarily accessible through cloud-based APIs due to their computational requirements and proprietary nature. Model providers including OpenAI, Anthropic, Google, and Microsoft Azure offer API-level access through software development kits (SDKs). The typical workflow involves creating a developer account, configuring billing (most providers offer usage-based pricing with free tiers), and generating API keys for authentication.</p>
+</blockquote>
+<p><strong>中</strong> GPT-4、Claude 这样的前沿模型，由于其计算需求和专有（proprietary）性质，主要通过<strong>基于云的 API</strong> 来访问。包括 OpenAI、Anthropic、Google 与 Microsoft Azure 在内的模型提供方，都通过软件开发工具包（SDK）提供 API 级别的访问。典型的工作流（Workflow）包括：创建一个开发者账号、配置计费（多数提供方采用按用量计费、并带有免费额度），以及生成用于身份验证的 <strong>API 密钥</strong>。</p>
+<blockquote>
+<p><strong>EN</strong> Throughout this book, we standardize on the OpenAI API specification for a pragmatic reason: it has emerged as a de facto standard adopted across multiple providers. The OpenAI SDK natively supports both OpenAI's services and Azure OpenAI—Microsoft's managed enterprise deployment of OpenAI models that offers additional security, compliance, and regional availability guarantees. This standardization means code written for OpenAI's API can work with minimal changes across providers like Together AI, Anyscale, and even local model deployments.</p>
+</blockquote>
+<p><strong>中</strong> 本书通篇统一采用 <strong>OpenAI API 规范</strong>，出于一个务实的理由：它已成为被多家提供方所采纳的<strong>事实标准（de facto standard）</strong>。OpenAI 的 SDK 原生支持 OpenAI 自家的服务，也支持 Azure OpenAI——即微软对 OpenAI 模型所做的、面向企业的托管部署，它额外提供安全性、合规性与区域可用性方面的保障。这种标准化意味着：为 OpenAI API 编写的代码，只需极小的改动，便能在 Together AI、Anyscale 等提供方、乃至本地部署的模型上运行。</p>
+<blockquote>
+<p><strong>EN</strong> For local development and privacy-sensitive applications, tools like vLLM (vLLM Team 2023) enable self-hosting of open-source models while maintaining OpenAI API compatibility. This architectural pattern—where different providers conform to a common API specification—allows the multi-agent systems we build to remain agnostic to the underlying model provider, whether cloud-based or locally deployed.</p>
+</blockquote>
+<p><strong>中</strong> 对于本地开发以及对隐私敏感的应用，像 <strong>vLLM</strong>（vLLM Team 2023）这样的工具，能够在<strong>自托管（self-hosting）</strong>开源模型的同时，保持与 OpenAI API 的兼容。这种架构模式——不同提供方都遵循同一套通用的 API 规范——使得我们所构建的多智能体系统，能够对底层的模型提供方保持「无感知（agnostic）」：无论它部署在云端还是本地。</p>
+<div class="admonition info">
+<p class="admonition-title">为何选 OpenAI API 规范作为标准（设计取舍）</p>
+<p>选择 OpenAI 规范并非因为它「最好」，而是因为它已成为<strong>跨提供方的通用接口</strong>。好处是代码可移植、生态成熟；代价是被绑定到某一套接口约定上。在自己的项目中，建议把模型调用封装在一层适配器（adapter）之后，以便日后无痛切换底层提供方。</p>
+</div>
+<h2 id="_2">📌 本节精炼总结<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>生成 vs 判别</strong>：生成式模型擅长「捕捉模式并生成相似新数据」，区别于只做区分/分类的判别式模型；按训练模态分为 LLM（文本）、IGM（图像）、LMM（多模态），本书聚焦「生成文本」的 LLM 与 LMM。</li>
+<li><strong>训练原理极简</strong>：核心就是<strong>序列预测</strong>（预测下一个词 / 填空）。在足够大的数据上反复训练，模型便习得对世界的文本表征，进而生成连贯且贴合上下文的文本。</li>
+<li><strong>万能套路是「把任务变成序列预测」</strong>：分类、摘要、翻译、问答、代码生成等都能用统一的提示词框架解决——这正是 LLM 通用性的来源，也埋下了它的局限。</li>
+<li><strong>能力有边界</strong>：推理只在训练充分覆盖的场景下可靠，罕见/未见情形会失效（如三进制解方程）；调教手段有提示词工程（少样本、思维链、ReAct）与微调/对齐。</li>
+<li><strong>上下文窗口是硬约束</strong>：一次能处理的 token 数有上限，需用截断、滑动窗口、摘要、分块等策略应对——这是后续「记忆（Memory）」与上下文管理的根本动因。</li>
+</ul>
+<h2 id="_3">🔍 关键概念解析<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>序列预测（Sequence Prediction）</strong>：LLM 的根本训练目标——预测下一个 token 或填补被遮蔽的文本。一切看似高级的能力，底层都建立在这个简单目标之上。</li>
+<li><strong>提示词工程（Prompt Engineering）</strong>：通过构造输入序列提高任务成功率的技艺。三种主流范式：少样本（给示例）、思维链（给分步推理示例）、ReAct（推理 + 行动结合）——ReAct 是后续智能体执行循环的直接思想来源。</li>
+<li><strong>微调与对齐（Fine-tuning &amp; Alignment）</strong>：用指令数据和人类反馈数据继续训练模型，使其输出契合人类意图、偏好与价值观；微调是提示词工程之外更深一层的能力塑造手段。</li>
+<li><strong>上下文窗口（Context Window）</strong>：模型单次输入 + 输出可处理的最大 token 数，由架构与算力/内存决定。它直接决定了「能塞多少信息进去」，是工程上绕不开的约束。</li>
+<li><strong>幻觉（Hallucination）的根源</strong>：本节其实道出了上一节「幻觉」的成因——模型只是在做序列预测、依赖训练表征，对训练未充分覆盖的内容会「一本正经地编造」。</li>
+</ul>
+<h2 id="_4">💡 升华与实践<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>从「序列预测」反推工程直觉</strong>：既然模型本质是序列预测器，那么它的所有行为（包括幻觉、推理失败）都不是 bug 而是机制使然。这意味着真正的杠杆在于<strong>怎么组织喂进去的上下文</strong>——这正是后续章节「工具（Tool）调用、记忆、检索增强」的共同出发点。把 LLM 当成「给定上下文做下一步预测」的引擎，而非「无所不知的大脑」，能避免大量过度设计。</li>
+<li><strong>上下文窗口约束直接塑造架构选择</strong>：因为窗口有限，单个 LLM 无法把一个大型多步任务的全部信息一次性装下——这从工程层面解释了「为何需要多智能体与编排」：把任务拆给多个智能体、各自只携带必要上下文，本身就是对窗口约束的一种应对。同时，统一到 OpenAI API 规范、并在调用外包一层适配器，是让后续多智能体代码可移植、可换模型的实用做法。</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../01-introduction/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 1.1 引言 Introduction">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                1.1 引言 Introduction
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../03-why-multiple-agents/" class="md-footer__link md-footer__link--next" aria-label="下一页: 1.3 为何需要多个智能体 Why Multiple Agents?">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                1.3 为何需要多个智能体 Why Multiple Agents?
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.top", "navigation.tracking", "navigation.footer", "navigation.indexes", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
