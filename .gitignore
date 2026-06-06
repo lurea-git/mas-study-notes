@@ -1,0 +1,16 @@
+# MkDocs 构建产物
+site/
+
+# 版权原书：原版 PDF 仅本地保留（供抽取），不发布到仓库
+source/*.pdf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 编辑器/系统
+.DS_Store
+.idea/
+.vscode/
